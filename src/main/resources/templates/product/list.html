@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{_layout :: layout('Danh sách sản phẩm', ~{::content})}">
+<head><meta charset="UTF-8"><title>List Product</title></head>
+<body>
+<th:block th:fragment="content">
+<div class="container body-content">
+    <a th:href="@{/products/add}" class="btn btn-primary mb-3">Create New Product</a>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Image</th>
+            <th scope="col">Price</th>
+            <th scope="col">Category Name</th>
+            <th scope="col"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <th scope="row" th:text="${product.id}"></th>
+            <td th:text="${product.name}"></td>
+            <td>
+                <img th:if="${product.image}" height="120" width="150" th:src="${product.image}" alt="Product Image"/>
+                <span th:unless="${product.image}">-</span>
+            </td>
+            <td th:text="${product.price}"></td>
+            <td th:text="${product.category != null ? product.category.name : ''}"></td>
+            <td>
+                <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-secondary btn-sm">Edit</a>
+                <form th:action="@{/products/delete/{id}(id=${product.id})}" method="post" style="display:inline;"
+                      onsubmit="return confirm('Bạn có chắc muốn xóa?');">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(products)}">
+            <td colspan="6" class="text-center">Chưa có sản phẩm nào.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</th:block>
+</body>
+</html>

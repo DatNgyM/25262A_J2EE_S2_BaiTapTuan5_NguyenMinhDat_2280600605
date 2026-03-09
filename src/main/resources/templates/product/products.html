@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{_layout :: layout('Home Products', ~{::content})}">
+<head><title>Home Products</title></head>
+<body>
+<th:block th:fragment="content">
+    <h2>Danh sách sản phẩm (JPA)</h2>
+    <p class="text-muted">Bài 5 – Chỉ làm tới JPA: hiển thị dữ liệu từ MySQL qua Spring Data JPA.</p>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Image</th>
+            <th scope="col">Price</th>
+            <th scope="col">Category Name</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <th scope="row" th:text="${product.id}"></th>
+            <td th:text="${product.name}"></td>
+            <td>
+                <img th:if="${product.image}" height="80" width="100" th:src="${product.image}" alt="Product Image"/>
+                <span th:unless="${product.image}">-</span>
+            </td>
+            <td th:text="${product.price}"></td>
+            <td th:text="${product.category != null ? product.category.name : ''}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(products)}">
+            <td colspan="5" class="text-center">Chưa có sản phẩm nào.</td>
+        </tr>
+        </tbody>
+    </table>
+</th:block>
+</body>
+</html>

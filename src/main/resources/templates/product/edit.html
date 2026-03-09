@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{_layout :: layout('Edit product', ~{::content})}">
+<head><title>Edit product</title></head>
+<body>
+<th:block th:fragment="content">
+    <h2>Chỉnh sửa sản phẩm</h2>
+    <form th:action="@{/products/edit/{id}(id=${product.id})}" th:object="${product}" method="post" class="form">
+        <div class="form-group mb-2">
+            <label for="name">Name</label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" placeholder="Product Name"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+        <div class="form-group mb-2">
+            <label for="image">Image URL</label>
+            <input type="text" class="form-control" id="image" th:field="*{image}" placeholder="http://image.jpg"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></div>
+        </div>
+        <div class="form-group mb-2">
+            <label for="price">Price</label>
+            <input type="number" class="form-control" id="price" th:field="*{price}" placeholder="Price"/>
+            <div class="text-danger" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+        <div class="form-group mb-2">
+            <label for="category">Category</label>
+            <select th:field="*{category}" class="form-control" id="category">
+                <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Cập nhật</button>
+        <a th:href="@{/products}" class="btn btn-secondary">Hủy</a>
+    </form>
+</th:block>
+</body>
+</html>
